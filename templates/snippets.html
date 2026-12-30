@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Favorites' if scope == 'favorites' else 'Community' if scope == 'public' else 'All snippets' }}{% endblock %}
+{% block breadcrumb %}<span>Workspace</span><i>/</i><strong>{{ 'Favorites' if scope == 'favorites' else 'Community' if scope == 'public' else 'All snippets' }}</strong>{% endblock %}
+{% block content %}
+<section class="welcome-row list-title-row"><div><div class="eyebrow">{{ 'DISCOVER' if scope == 'public' else 'YOUR LIBRARY' }}</div><h1>{{ 'Community snippets' if scope == 'public' else 'Your favorites' if scope == 'favorites' else 'All snippets' }}</h1><p>{{ 'Explore public code shared by developers.' if scope == 'public' else 'The code you have saved for later.' if scope == 'favorites' else 'Search and browse your saved code.' }}</p></div><a class="button button-primary" href="{{ url_for('add_snippet') }}">＋ New snippet</a></section>
+<form class="filter-bar" method="get">
+  <input type="hidden" name="scope" value="{{ scope }}">
+  <label class="search-input"><span>⌕</span><input type="search" name="q" value="{{ search }}" placeholder="Search title, code, description..."></label>
+  <select name="language" aria-label="Filter by language"><option value="">All languages</option>{% for language in languages %}<option value="{{ language }}" {{ 'selected' if selected_language == language else '' }}>{{ language }}</option>{% endfor %}</select>
+  <input class="tag-filter" name="tag" value="{{ selected_tag }}" placeholder="Filter by tag">
+  <select name="sort" aria-label="Sort snippets"><option value="newest" {{ 'selected' if sort == 'newest' else '' }}>Newest first</option><option value="oldest" {{ 'selected' if sort == 'oldest' else '' }}>Oldest first</option></select>
+  <button class="button button-secondary button-compact" type="submit">Apply</button>
+</form>
+{% if snippets %}
+  <div class="results-meta"><span>{{ snippets|length }} snippet{{ '' if snippets|length == 1 else 's' }} found</span>{% if search or selected_language or selected_tag %}<a href="{{ url_for('snippet_list', scope=scope) }}">Clear filters ×</a>{% endif %}</div>
+  <div class="snippet-grid">{% for snippet in snippets %}{% include "partials/snippet_card.html" %}{% endfor %}</div>
+{% else %}
+  <section class="empty-state compact-empty"><div class="empty-icon">{{ '⌕' if search or selected_tag or selected_language else '☆' if scope == 'favorites' else '◎' if scope == 'public' else '▤' }}</div><h3>{{ 'No matching snippets found' if search or selected_tag or selected_language else 'Nothing here yet' }}</h3><p>{{ 'Try adjusting your search or filters.' if search or selected_tag or selected_language else 'Snippets will show up here once you add or discover them.' }}</p>{% if scope == 'all' %}<a class="button button-primary" href="{{ url_for('add_snippet') }}">Add a snippet <span>→</span></a>{% endif %}</section>
+{% endif %}
+{% endblock %}

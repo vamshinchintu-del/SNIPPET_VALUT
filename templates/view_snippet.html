@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ snippet.title }}{% endblock %}
+{% block breadcrumb %}<span>Workspace</span><i>/</i><a href="{{ url_for('snippet_list') }}">All snippets</a><i>/</i><strong>{{ snippet.title }}</strong>{% endblock %}
+{% block content %}
+<section class="detail-heading">
+  <div><div class="eyebrow">SNIPPET DETAILS</div><h1>{{ snippet.title }}</h1><p>{{ snippet.description or "No description added yet." }}</p>
+    <div class="detail-meta"><span class="language-pill"><span class="language-indicator"></span>{{ snippet.language }}</span><span class="visibility-pill">{{ snippet.visibility|upper }}</span><span>Added {{ snippet.created_at.strftime('%b %d, %Y') }}</span><span>by {{ snippet.owner.username }}</span></div>
+  </div>
+  <div class="detail-actions"><button type="button" class="button button-secondary" data-copy="{{ snippet.id }}">▢ Copy code</button>{% if snippet.user_id == current_user.id %}<a class="button button-primary" href="{{ url_for('edit_snippet', snippet_id=snippet.id) }}">Edit snippet</a>{% endif %}</div>
+</section>
+{% if snippet.tag_list %}<div class="tag-row detail-tags">{% for tag in snippet.tag_list %}<span class="tag">#{{ tag }}</span>{% endfor %}</div>{% endif %}
+<section class="detail-code"><div class="code-toolbar"><span><i></i><i></i><i></i></span><span>{{ snippet.language }}</span><button class="copy-button" type="button" data-copy="{{ snippet.id }}">Copy</button></div><pre><code class="language-{{ snippet.language|lower|replace('+', 'pp') }}">{{ snippet.code }}</code></pre></section>
+<textarea class="copy-source" id="snippet-code-{{ snippet.id }}" aria-hidden="true" tabindex="-1">{{ snippet.code }}</textarea>
+{% if snippet.user_id == current_user.id %}
+<div class="detail-bottom-actions"><form method="post" action="{{ url_for('toggle_favorite', snippet_id=snippet.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="next" value="view"><button class="button button-quiet" type="submit">{{ '★ Remove favorite' if snippet.is_favorite else '☆ Add to favorites' }}</button></form><form method="post" action="{{ url_for('delete_snippet', snippet_id=snippet.id) }}" data-confirm="Delete “{{ snippet.title }}”? This can't be undone."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-danger-quiet" type="submit">Delete snippet</button></form></div>
+{% endif %}
+{% endblock %}

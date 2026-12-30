@@ -1,0 +1,19 @@
+<article class="snippet-card">
+  <div class="snippet-card-top"><span class="language-pill"><span class="language-indicator"></span>{{ snippet.language }}</span>
+    {% if snippet.user_id == current_user.id %}
+      <form method="post" action="{{ url_for('toggle_favorite', snippet_id=snippet.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="next" value="{{ 'dashboard' if request.endpoint == 'dashboard' else 'snippets' }}"><button class="favorite-toggle {{ 'is-favorite' if snippet.is_favorite else '' }}" type="submit" aria-label="{{ 'Remove from' if snippet.is_favorite else 'Add to' }} favorites" title="Toggle favorite">{{ '★' if snippet.is_favorite else '☆' }}</button></form>
+    {% else %}<span class="visibility-pill">PUBLIC</span>{% endif %}
+  </div>
+  <a class="snippet-title-link" href="{{ url_for('view_snippet', snippet_id=snippet.id) }}"><h3>{{ snippet.title }}</h3></a>
+  <p class="snippet-description">{{ snippet.description or "No description added yet." }}</p>
+  <pre class="card-code"><code class="language-{{ snippet.language|lower|replace('+', 'pp') }}">{{ snippet.code }}</code></pre>
+  <div class="tag-row">{% for tag in snippet.tag_list[:3] %}<span class="tag">#{{ tag }}</span>{% endfor %}{% if not snippet.tag_list %}<span class="tag tag-muted">No tags</span>{% endif %}</div>
+  <div class="snippet-card-footer"><span>{{ snippet.created_at.strftime('%b %d, %Y') }}</span><button type="button" class="copy-button" data-copy="{{ snippet.id }}">▢ Copy</button></div>
+  <textarea class="copy-source" id="snippet-code-{{ snippet.id }}" aria-hidden="true" tabindex="-1">{{ snippet.code }}</textarea>
+  {% if snippet.user_id == current_user.id %}
+  <div class="card-actions">
+    <a class="button button-quiet button-compact" href="{{ url_for('edit_snippet', snippet_id=snippet.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('delete_snippet', snippet_id=snippet.id) }}" data-confirm="Delete “{{ snippet.title }}”? This can't be undone."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-danger-quiet button-compact" type="submit">Delete</button></form>
+  </div>
+  {% endif %}
+</article>

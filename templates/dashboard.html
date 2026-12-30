@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<section class="welcome-row">
+  <div><div class="eyebrow">YOUR WORKSPACE</div><h1>Good to have you, {{ current_user.username }}<span class="wave">✦</span></h1><p>Here's what's happening in your vault.</p></div>
+  <a class="button button-primary" href="{{ url_for('add_snippet') }}">＋ New snippet</a>
+</section>
+<section class="stats-grid">
+  <article class="stat-card"><div class="stat-top"><span>Total snippets</span><span class="stat-icon purple">▤</span></div><strong>{{ total }}</strong><small>In your personal vault</small><span class="stat-accent accent-purple"></span></article>
+  <article class="stat-card"><div class="stat-top"><span>Languages</span><span class="stat-icon blue">⌘</span></div><strong>{{ languages_count }}</strong><small>Different languages used</small><span class="stat-accent accent-blue"></span></article>
+  <article class="stat-card"><div class="stat-top"><span>Favorites</span><span class="stat-icon gold">☆</span></div><strong>{{ favorites_count }}</strong><small>Your go-to snippets</small><span class="stat-accent accent-gold"></span></article>
+</section>
+<section class="section-heading">
+  <div><h2>Recently added</h2><p>Your latest saved pieces of code.</p></div>
+  <a class="text-link" href="{{ url_for('snippet_list') }}">View all snippets <span>→</span></a>
+</section>
+{% if snippets %}
+  <div class="snippet-grid">{% for snippet in snippets %}{% include "partials/snippet_card.html" %}{% endfor %}</div>
+{% else %}
+  <section class="empty-state"><div class="empty-icon">⌘</div><h3>Your vault is ready for its first snippet</h3><p>Save a handy function, a command you always forget, or anything you want to find again.</p><a class="button button-primary" href="{{ url_for('add_snippet') }}">Add your first snippet <span>→</span></a></section>
+{% endif %}
+<section class="community-banner"><div class="community-symbol">◎</div><div><h3>Curious what others are building?</h3><p>Browse public snippets shared by the community.</p></div><a class="button button-secondary" href="{{ url_for('snippet_list', scope='public') }}">Explore community <span>→</span></a></section>
+{% endblock %}

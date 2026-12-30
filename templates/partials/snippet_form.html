@@ -1,0 +1,26 @@
+{% set form_title = request.form.get('title', snippet.title if snippet else '') %}
+{% set form_description = request.form.get('description', snippet.description if snippet else '') %}
+{% set form_language = request.form.get('language', snippet.language if snippet else 'Python') %}
+{% set form_tags = request.form.get('tags', snippet.tags if snippet else '') %}
+{% set form_visibility = request.form.get('visibility', snippet.visibility if snippet else 'private') %}
+<form method="post" class="snippet-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="form-main">
+    <label>Snippet title <span class="required">*</span><input name="title" required maxlength="120" value="{{ form_title }}" placeholder="e.g. Fetch with retry logic"></label>
+    <label>Description <span class="optional">(optional)</span><textarea name="description" rows="2" maxlength="500" placeholder="What does this snippet do?">{{ form_description }}</textarea></label>
+    <div class="form-row">
+      <label>Programming language <span class="required">*</span><select name="language" required>{% for language in languages %}<option value="{{ language }}" {{ 'selected' if form_language == language else '' }}>{{ language }}</option>{% endfor %}</select></label>
+      <label>Tags <span class="optional">(comma separated)</span><input name="tags" maxlength="300" value="{{ form_tags }}" placeholder="api, utility, frontend"></label>
+    </div>
+    <label>Code <span class="required">*</span><textarea class="code-input" name="code" required maxlength="100000" spellcheck="false" placeholder="Paste or write your code here...">{{ request.form.get('code', snippet.code if snippet else '') }}</textarea></label>
+    <div class="editor-hint"><span>⌘</span> Your code is stored securely in your vault.</div>
+  </div>
+  <aside class="form-aside">
+    <div class="visibility-box"><h3>Visibility</h3><p>Choose who can discover this snippet.</p>
+      <label class="visibility-option"><input type="radio" name="visibility" value="private" {{ 'checked' if form_visibility == 'private' else '' }}><span class="visibility-option-icon">▣</span><span><b>Private</b><small>Only you can see this</small></span></label>
+      <label class="visibility-option"><input type="radio" name="visibility" value="public" {{ 'checked' if form_visibility == 'public' else '' }}><span class="visibility-option-icon">◎</span><span><b>Public</b><small>Visible to the community</small></span></label>
+    </div>
+    <div class="form-actions"><button class="button button-primary button-full" type="submit">{{ 'Save changes' if snippet else 'Save snippet' }} <span>→</span></button><a class="button button-quiet button-full" href="{{ url_for('view_snippet', snippet_id=snippet.id) if snippet else url_for('snippet_list') }}">Cancel</a></div>
+    <p class="privacy-note"><span>◈</span> Private by default. You control what you share.</p>
+  </aside>
+</form>

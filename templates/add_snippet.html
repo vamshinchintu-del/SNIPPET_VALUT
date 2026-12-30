@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}New snippet{% endblock %}
+{% block breadcrumb %}<span>Workspace</span><i>/</i><a href="{{ url_for('snippet_list') }}">All snippets</a><i>/</i><strong>New snippet</strong>{% endblock %}
+{% block content %}
+<section class="form-page-heading"><div class="eyebrow">GROW YOUR LIBRARY</div><h1>Save a new snippet</h1><p>Keep the useful bits close. You can always edit this later.</p></section>
+{% include "partials/snippet_form.html" %}
+{% endblock %}

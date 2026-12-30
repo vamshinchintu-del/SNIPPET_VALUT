@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% set hide_sidebar = true %}
+{% block title %}Sign in{% endblock %}
+{% block public_content %}
+<main class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-mark">↗</div><div class="eyebrow">WELCOME BACK</div>
+    <h1>Good to see you.</h1><p class="auth-subtitle">Sign in to pick up right where you left off.</p>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Email address<input type="email" name="email" autocomplete="email" required maxlength="254" value="{{ request.form.get('email', '') }}" placeholder="you@example.com"></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" required placeholder="Your password"></label>
+      <label class="checkbox-label"><input type="checkbox" name="remember"> Keep me signed in</label>
+      <button class="button button-primary button-full" type="submit">Sign in <span>→</span></button>
+    </form>
+    <p class="auth-switch">New to Snippet Vault? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </div>
+</main>
+{% endblock %}

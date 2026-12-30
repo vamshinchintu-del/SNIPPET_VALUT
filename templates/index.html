@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% set hide_sidebar = true %}
+{% block title %}Your code, in one place{% endblock %}
+{% block public_content %}
+<main class="landing">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-spark">✦</span> YOUR PERSONAL DEVELOPER LIBRARY</div>
+      <h1>Good code deserves<br>a <span class="gradient-text">better home.</span></h1>
+      <p class="hero-subtitle">A calm, organized home for the code you reach for every day. Save your best snippets, find them in seconds, and get back to building.</p>
+      <div class="hero-actions">
+        {% if current_user.is_authenticated %}
+          <a class="button button-primary button-large" href="{{ url_for('dashboard') }}">Open your vault <span>→</span></a>
+        {% else %}
+          <a class="button button-primary button-large" href="{{ url_for('register') }}">Create your free vault <span>→</span></a>
+          <a class="button button-quiet button-large" href="{{ url_for('login') }}">I already have an account</a>
+        {% endif %}
+      </div>
+      <div class="hero-footnote"><span class="check-mark">✓</span> Private by default <span class="footnote-divider">·</span> No setup required</div>
+    </div>
+    <div class="hero-visual">
+      <div class="glow-orb"></div>
+      <div class="code-window">
+        <div class="window-head"><div class="window-dots"><b></b><b></b><b></b></div><span>useDebounce.ts</span><span class="window-language">TS</span></div>
+        <pre><code class="language-typescript">import { useEffect, useState } from "react";
+
+export function useDebounce(
+  value: T,
+  delay = 300
+): T {
+  const [debounced, setDebounced] = useState(value);
+
+  useEffect(() =&gt; {
+    const timer = setTimeout(() =&gt; setDebounced(value), delay);
+    return () =&gt; clearTimeout(timer);
+  }, [value, delay]);
+
+  return debounced;
+}</code></pre>
+        <div class="window-footer"><span>✦ &nbsp; Saved to your vault</span><span>just now</span></div>
+      </div>
+      <div class="float-card float-card-top"><span class="float-icon">⌕</span><span>Find any snippet instantly</span></div>
+      <div class="float-card float-card-bottom"><span class="language-dot"></span><span>14 languages supported</span></div>
+    </div>
+  </section>
+  <section class="feature-strip">
+    <div class="feature-intro"><span class="section-kicker">BUILT FOR YOUR FLOW</span><h2>Less searching.<br>More shipping.</h2><p>The tiny productivity upgrade that adds up every single day.</p></div>
+    <div class="feature-card"><span class="feature-icon purple">⌕</span><h3>Find it fast</h3><p>Search titles, code, languages, and tags. Your snippets are always one quick search away.</p></div>
+    <div class="feature-card"><span class="feature-icon blue">▣</span><h3>Keep it organized</h3><p>Group ideas with tags, star your go-tos, and keep everything in a workspace that feels like yours.</p></div>
+    <div class="feature-card"><span class="feature-icon cyan">↗</span><h3>Share when ready</h3><p>Your library stays private until you choose to share a snippet with the community.</p></div>
+  </section>
+  <section class="landing-bottom"><span>Made for the code you write every day.</span><span>Syntax highlighting <b>·</b> 14 languages <b>·</b> Private by default</span></section>
+</main>
+{% endblock %}
